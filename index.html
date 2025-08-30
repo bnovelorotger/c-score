@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Continental Scorekeeper</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Continental Scorekeeper (Nombre Provisional)</h1>
+            <button class="icon-button" id="helpButton" aria-label="Ayuda">
+                <i class="fas fa-question-circle"></i>
+            </button>
+        </header>
+
+        <main class="main-content">
+            <section class="players-section">
+                <div class="section-header">
+                    <h2>Pobres diablos que vienen a jugar</h2>
+                    <button class="add-button" id="addPlayerBtn" aria-label="Añadir jugador">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="players-list" id="playersList">
+                    <!-- Player chips will be added here dynamically -->
+                </div>
+            </section>
+
+            <section class="current-hand">
+                <div class="section-header">
+                    <div>
+                        <h2>Mano <span id="currentHandNumber">1</span></h2>
+                        <p class="hand-description" id="handDescription">Dos tríos</p>
+                    </div>
+                    <div class="total-column">
+                        <span>Cutie Patootie</span>
+                        <div class="ranking-badge"> </div>
+                    </div>
+                </div>
+
+                <div class="score-table-container">
+                    <table class="score-table">
+                        <thead>
+                            <tr>
+                                <th>Jugador</th>
+                                <th>Puntos</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scoreTableBody">
+                            <!-- Score rows will be added here dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="ranking-section">
+                <div class="section-header">
+                    <h2>Clasificación</h2>
+                </div>
+                <div class="ranking-list" id="rankingList">
+                    <!-- Ranking items will be added here dynamically -->
+                </div>
+            </section>
+
+            <div class="game-controls">
+                <div class="game-controls-left">
+                    <button class="button secondary" id="prevHandBtn" disabled>
+                        <i class="fas fa-arrow-left"></i> Anterior
+                    </button>
+                    <button class="button primary" id="nextHandBtn">
+                        Siguiente <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                <button class="button danger" id="resetGameBtn" onclick="resetGame()">
+                    <i class="fas fa-redo"></i> Nueva Partida
+                </button>
+            </div>
+        </main>
+
+        <div class="modal" id="addPlayerModal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h3>Añadir Jugador</h3>
+                <div class="form-group">
+                    <label for="playerName">Nombre del jugador:</label>
+                    <input type="text" id="playerName" placeholder="Escribe el nombre" required>
+                </div>
+                <button class="button primary" id="confirmAddPlayer">Añadir</button>
+            </div>
+        </div>
+
+        <div class="modal" id="helpModal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h3>Instrucciones del Juego</h3>
+                <div class="help-content">
+                    <h4>🎯 Objetivo</h4>
+                    <p>Ganar acumulando la menor cantidad de puntos al final de las 7 manos.</p>
+                    
+                    <h4>🧩 Manos del Juego</h4>
+                    <ol>
+                        <li>Dos tríos</li>
+                        <li>Un trío y una escalera</li>
+                        <li>Dos escaleras</li>
+                        <li>Tres tríos</li>
+                        <li>Dos tríos y una escalera</li>
+                        <li>Dos escaleras y un trío</li>
+                        <li>Tres escaleras</li>
+                    </ol>
+                    
+                    <h4>🔢 Valor de las cartas</h4>
+                    <ul>
+                        <li>Comodín (Joker): 50 pts</li>
+                        <li>As: 20 pts</li>
+                        <li>Figuras (J, Q, K): 10 pts</li>
+                        <li>Del 8 al 10: 10 pts</li>
+                        <li>Del 2 al 7: 5 pts</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
